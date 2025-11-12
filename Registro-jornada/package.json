@@ -1,0 +1,21 @@
+{
+  "name": "registro-jornada",
+  "version": "1.0.0",
+  "description": "Sistema de registro de jornada laboral para restaurante La Lumbre de Rivas",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo 'No build process needed for static site'"
+  },
+  "keywords": [
+    "registro",
+    "jornada",
+    "restaurante",
+    "empleados"
+  ],
+  "author": "La Lumbre de Rivas S.L",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

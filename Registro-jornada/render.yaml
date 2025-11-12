@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: registro-jornada
+    env: static
+    buildCommand: echo 'Building static site'
+    staticPublishPath: ./
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    envVars:
+      - key: NODE_VERSION
+        value: 18.17.0

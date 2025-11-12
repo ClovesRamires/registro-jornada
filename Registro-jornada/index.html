@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Jornada - La Lumbre de Rivas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h1>La Lumbre de Rivas S.L</h1>
+                    <p>B88007836 - Registro de Jornada</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-id-card"></i>
+                            Número de Documento
+                        </label>
+                        <input type="text" id="username" name="username" required placeholder="Ej: 12345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Contraseña (4 últimos dígitos)
+                        </label>
+                        <input type="password" id="password" name="password" maxlength="4" required placeholder="****">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Iniciar Sesión
+                    </button>
+                </form>
+                <div id="login-error" class="error-message hidden"></div>
+                <div class="demo-accounts">
+                    <h3>Cuentas de Demo:</h3>
+                    <div class="demo-account">
+                        <strong>Admin:</strong> 12345678 / 5678
+                    </div>
+                    <div class="demo-account">
+                        <strong>Cocina:</strong> 87654321 / 4321
+                    </div>
+                    <div class="demo-account">
+                        <strong>Sala:</strong> 11223344 / 3344
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Empleado -->
+        <div id="employee-screen" class="screen">
+            <header class="header">
+                <div class="header-content">
+                    <h1>
+                        <i class="fas fa-fire"></i>
+                        Registro de Jornada
+                    </h1>
+                    <div class="user-info">
+                        <span id="employee-name"></span>
+                        <button id="logout-btn" class="btn btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="status-card">
+                        <h2>
+                            <i class="fas fa-user-clock"></i>
+                            Estado Actual
+                        </h2>
+                        <div id="current-status" class="status" data-status="no_registro">
+                            <i class="fas fa-clock"></i>
+                            No iniciado
+                        </div>
+                        <div id="last-event-time" class="last-event"></div>
+                    </div>
+
+                    <div class="actions-grid">
+                        <button id="start-btn" class="action-btn btn-primary" data-event="start">
+                            <i class="fas fa-play-circle"></i>
+                            Inicio Jornada
+                        </button>
+                        <button id="smoke-start-btn" class="action-btn btn-secondary" data-event="smoke_break_start" disabled>
+                            <i class="fas fa-smoking"></i>
+                            Inicio Pausa Fumar
+                        </button>
+                        <button id="smoke-end-btn" class="action-btn btn-secondary" data-event="smoke_break_end" disabled>
+                            <i class="fas fa-ban"></i>
+                            Fin Pausa Fumar
+                        </button>
+                        <button id="lunch-start-btn" class="action-btn btn-warning" data-event="lunch_break_start" disabled>
+                            <i class="fas fa-utensils"></i>
+                            Inicio Pausa Comida
+                        </button>
+                        <button id="lunch-end-btn" class="action-btn btn-warning" data-event="lunch_break_end" disabled>
+                            <i class="fas fa-utensils"></i>
+                            Fin Pausa Comida
+                        </button>
+                        <button id="dinner-start-btn" class="action-btn btn-warning" data-event="dinner_break_start" disabled>
+                            <i class="fas fa-moon"></i>
+                            Inicio Pausa Cena
+                        </button>
+                        <button id="dinner-end-btn" class="action-btn btn-warning" data-event="dinner_break_end" disabled>
+                            <i class="fas fa-moon"></i>
+                            Fin Pausa Cena
+                        </button>
+                        <button id="end-btn" class="action-btn btn-danger" data-event="end" disabled>
+                            <i class="fas fa-stop-circle"></i>
+                            Fin Jornada
+                        </button>
+                    </div>
+
+                    <div class="today-record">
+                        <h3>
+                            <i class="fas fa-history"></i>
+                            Registro de Hoy
+                        </h3>
+                        <div id="today-events" class="events-list">
+                            <div class="no-events">No hay eventos registrados hoy</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Panel Administrador -->
+        <div id="admin-screen" class="screen">
+            <header class="header">
+                <div class="header-content">
+                    <h1>
+                        <i class="fas fa-fire"></i>
+                        Panel de Administración
+                    </h1>
+                    <div class="user-info">
+                        <span id="admin-name"></span>
+                        <button id="admin-logout-btn" class="btn btn-secondary">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="admin-section">
+                        <h2>
+                            <i class="fas fa-users"></i>
+                            Estado de Empleados
+                        </h2>
+                        <div id="employees-dashboard" class="dashboard-grid">
+                            <div class="loading">Cargando...</div>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h2>
+                            <i class="fas fa-chart-bar"></i>
+                            Generar Reportes
+                        </h2>
+                        <div class="report-card">
+                            <form id="report-form" class="report-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="start-date">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            Fecha Inicio
+                                        </label>
+                                        <input type="date" id="start-date" name="start_date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="end-date">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            Fecha Fin
+                                        </label>
+                                        <input type="date" id="end-date" name="end_date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="employee-select">
+                                            <i class="fas fa-user"></i>
+                                            Empleado (opcional)
+                                        </label>
+                                        <select id="employee-select" name="employee_id">
+                                            <option value="">Todos los empleados</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <button type="button" id="generate-pdf-btn" class="btn btn-danger">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Generar PDF
+                                    </button>
+                                    <button type="button" id="generate-excel-btn" class="btn btn-success">
+                                        <i class="fas fa-file-excel"></i>
+                                        Generar Excel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="admin-section">
+                        <h2>
+                            <i class="fas fa-user-plus"></i>
+                            Gestión de Empleados
+                        </h2>
+                        <div class="management-card">
+                            <button id="add-employee-btn" class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Agregar Empleado
+                            </button>
+                            <div id="employees-list" class="employees-list">
+                                <div class="loading">Cargando empleados...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Agregar Empleado -->
+    <div id="employee-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-user-plus"></i>
+                    Agregar Empleado
+                </h2>
+                <button class="close-btn" id="close-modal-btn">&times;</button>
+            </div>
+            <form id="employee-form">
+                <div class="form-group">
+                    <label for="full-name">
+                        <i class="fas fa-user"></i>
+                        Nombre Completo
+                    </label>
+                    <input type="text" id="full-name" name="full_name" required placeholder="Ej: Juan Pérez García">
+                </div>
+                <div class="form-group">
+                    <label for="doc-number">
+                        <i class="fas fa-id-card"></i>
+                        Número de Documento
+                    </label>
+                    <input type="text" id="doc-number" name="document_number" required placeholder="Ej: 12345678">
+                </div>
+                <div class="form-group">
+                    <label for="ss-number">
+                        <i class="fas fa-shield-alt"></i>
+                        Número Seguridad Social
+                    </label>
+                    <input type="text" id="ss-number" name="social_security" required placeholder="Ej: 08-1234567-8">
+                </div>
+                <div class="form-group">
+                    <label for="sector">
+                        <i class="fas fa-building"></i>
+                        Sector
+                    </label>
+                    <select id="sector" name="sector" required>
+                        <option value="">Seleccionar sector</option>
+                        <option value="Cocina">Cocina</option>
+                        <option value="Sala">Sala</option>
+                        <option value="Office">Office</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="role">
+                        <i class="fas fa-user-tag"></i>
+                        Rol
+                    </label>
+                    <select id="role" name="role" required>
+                        <option value="employee">Empleado</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancel-employee-btn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notification-message"></span>
+            <button id="close-notification">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="employee.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
